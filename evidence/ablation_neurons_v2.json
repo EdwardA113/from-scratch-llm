@@ -1,0 +1,16 @@
+{
+  "model": "models/P0-d",
+  "alignment": "mass-matched（两条件删除的 activation 总量相同）",
+  "base_loss": 1.5493,
+  "delete_strongest_3.2pct": {
+    "fraction_of_values": 0.032,
+    "loss": 3.6433,
+    "delta": 2.094
+  },
+  "delete_weakest_same_mass": {
+    "fraction_of_values": 0.442,
+    "loss": 2.1827,
+    "delta": 0.6334
+  },
+  "strong_over_weak": 3.31
+}

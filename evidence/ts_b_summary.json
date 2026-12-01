@@ -1,0 +1,29 @@
+{
+  "model": "TS-b",
+  "purpose": "验证 TS-a 的 0.916 bpc 是欠训还是规模上限",
+  "config": "同 TS-a（d128/L4/V2048/batch16/seed11），仅训练量 8000→16000 步",
+  "train": {
+    "steps": 16000,
+    "tokens_seen": 65536000,
+    "tokens_per_param": 60.2,
+    "wall_seconds": 7121,
+    "note": "cosine schedule 拉长到 16000，故前 8000 步 LR 与 TS-a 不同，不能逐 step 对比"
+  },
+  "eval": {
+    "val_loss": 2.0882,
+    "ppl": 8.07,
+    "bits_per_char": 0.844
+  },
+  "vs_ts_a": {
+    "loss_delta": -0.1774,
+    "loss_pct": -7.8,
+    "bpc": "0.916 -> 0.844 (-7.9%)"
+  },
+  "vs_unigram": {
+    "unigram_loss": 5.9635,
+    "ratio": 0.35,
+    "bpc": "2.41 -> 0.844 (-65.0%)"
+  },
+  "conclusion": "训练量翻倍仍有 7.9% 改善 → 之前确属欠训，但边际收益已递减；步数×2 只换 8%，再往上更可能该换容量/数据而不是继续堆 step",
+  "incident": "16:00 收工 cron 因 taskkill //F 字面传参失败，训练未被打断，跑满 16000 步；已改 PowerShell Stop-Process"
+}

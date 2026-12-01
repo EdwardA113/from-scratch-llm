@@ -1,0 +1,15 @@
+{
+  "pair": "TS-h vs TS-g",
+  "delta_nats_per_token": -0.0724,
+  "ci95": [
+    -0.0754,
+    -0.0693
+  ],
+  "stories_better": 1833,
+  "stories_worse": 295,
+  "n_stories": 2128,
+  "loss_ts-h": 1.9772,
+  "loss_ts-g": 2.0497,
+  "delta_pct": -3.53,
+  "note": "正数=TS-h 更差；按故事配对重采样 2000 次，token 加权"
+}

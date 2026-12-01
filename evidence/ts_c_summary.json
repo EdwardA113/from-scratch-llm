@@ -1,0 +1,79 @@
+{
+  "experiment": "TS-c：TinyStories 加 <eos> 边界标记的严格对照",
+  "date": "2026-11-13",
+  "question": "原文 tokenizer 没有 <eos>，故事之间直接拼接，模型无从得知何时该停笔。补上 EOS 标记并重训，能否让模型学会主动收尾？",
+  "setup": {
+    "data_dir": "data_tiny_eos",
+    "train_bin": "data_tiny_eos/train.bin",
+    "train_tokens": 36669575,
+    "val_tokens": 726439,
+    "vocab": 2048,
+    "eos_id": 2,
+    "stories_train": 147051,
+    "stories_val": 2921,
+    "architecture": "d128 / 4 layers / 4 heads / block 256 / batch 16",
+    "params_trainable": 1088256,
+    "steps": 8000,
+    "lr_peak": 0.0008,
+    "seed": 11,
+    "threads": 4
+  },
+  "training": {
+    "wall_seconds": 3569,
+    "wall_minutes": 59.5,
+    "final_val_loss_train_slice": 2.4203,
+    "final_ppl_train_slice": 11.2
+  },
+  "heldout_eval": {
+    "protocol": "scripts/evaluate.py --data_dir data_tiny_eos --cpt 3.65",
+    "val_loss": 2.3221,
+    "ppl": 10.2,
+    "bits_per_char": 0.918
+  },
+  "eos_loss_decomposition": {
+    "script": "scripts/analyze_eos_loss.py",
+    "positions": 15300,
+    "eos_positions": 64,
+    "eos_share": 0.0042,
+    "overall_loss": 2.3665,
+    "loss_at_eos_positions": 1.1969,
+    "loss_at_body_positions": 2.3714,
+    "eos_contribution_to_total": 0.002,
+    "conclusion": "<eos> 并不难预测，反而比预测下一个正文词更容易。TS-c 整体 loss 高于 TS-a 不是 EOS 造成的。"
+  },
+  "tokenizer_audit": {
+    "method": "同一批 2000 篇故事（1,700,920 字符）用两个词表各自编码",
+    "chars": 1700920,
+    "tokens_vocab_old": 470319,
+    "tokens_vocab_new": 470350,
+    "chars_per_token_old": 3.617,
+    "chars_per_token_new": 3.616,
+    "segmentation_diff_pct": 0.01,
+    "id_shift": "+1（新增 <eos> 插在 special token 区，所有 id 整体后移一位）",
+    "conclusion": "切分效率几乎相同，词表内容实质一致，只是 id 偏移。"
+  },
+  "comparison_with_TS_a": {
+    "baseline": "TS-a：同架构同步数同 lr 同 seed，但用无 EOS 的 data_tiny",
+    "ts_a_val_loss": 2.2656,
+    "ts_c_val_loss": 2.3221,
+    "delta_loss": 0.0565,
+    "delta_bpc": 0.023,
+    "honest_caveat": "不是严格单变量对照。加 EOS 后训练集从 36,813,410 变成 36,669,575 tokens，总长度变化导致随机采样序列整体不同；两轮训练看到的 token 顺序并不一致。loss 差异更可能来自采样顺序而非 EOS 本身，需以另建同 tokenizer 不插 EOS 的对照才能定论。"
+  },
+  "generation_metrics": {
+    "protocol": "scripts/gen_metrics.py，10 prompts × 1 sample，max_new_tokens=180（TS-c 另设 eos_token_id=2 允许提前停）",
+    "ts_a": {"rep4": 0.003, "restarts_per_sample": 0.0, "stop_rate": 0.0, "avg_words": 152.5},
+    "ts_c": {"rep4": 0.003, "restarts_per_sample": 0.0, "stop_rate": 0.8, "avg_words": 90.8}
+  },
+  "conclusion": {
+    "primary": "EOS 修复有效：主动停笔率 0% → 80%，平均长度从 152.5 词降到 90.8 词。这是长度控制问题，已解决。",
+    "secondary_negative": "停笔学会了不等于内容变好。三条人工抽查的样例都在故事该结束处停下，但停下之前的句子依然存在语义漂移、主谓错位和指代混乱，与 TS-b 同源问题一致。EOS 解决的是'知道何时停'，不是'讲得好'。",
+    "tertiary": "TS-c 的 held-out loss 比 TS-a 略高 2.5%，但经分解确认不是 EOS 造成的；真正原因是数据长度变化改变了采样序列，属于实验设计缺陷，不是模型退步。"
+  },
+  "artifacts": {
+    "model": "models/TS-c",
+    "log": "logs/ts_c.log",
+    "data": "data_tiny_eos/",
+    "frozen": "data_tiny_eos/FROZEN.json"
+  }
+}

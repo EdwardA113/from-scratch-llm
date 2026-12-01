@@ -1,0 +1,182 @@
+[wait_window] 2026-11-23 13:34 ✅ 计算窗口内：第5节 13:30-14:10（剩 36 分钟）；开跑：C:/Users/Administrator/AppData/Local/hermes/hermes-agent/venv/Scripts/python.exe -u scripts/train.py --tag TS-h --seed 11 --arch modern --kv_heads 2 --mlp_h 410 --d 128 --layers 4 --heads 4 --block 256 --batch 16 --steps_per_epoch 1000 --epochs 16 --lr 8e-4 --data_dir data_tiny_eos --train_bin data_tiny_eos/train.bin --threads 4
+[TS-h] seed=11 params=1,089,664 V=2048 train_tokens=36,669,575 doc_mask=False eos_id=None cfg={'vocab_size': 2048, 'n_embd': 128, 'n_layer': 4, 'n_head': 4, 'n_positions': 256, 'arch': 'modern', 'kv_heads': 2, 'mlp_h': 410}
+  it     1/16000  lr 2.50e-06  loss 7.6444
+  it   100/16000  lr 2.50e-04  loss 6.1149
+  it   200/16000  lr 5.00e-04  loss 4.7058
+  it   300/16000  lr 7.50e-04  loss 4.0181
+  it   400/16000  lr 8.00e-04  loss 3.7066
+  it   500/16000  lr 8.00e-04  loss 3.5780
+  it   600/16000  lr 7.99e-04  loss 3.3276
+  it   700/16000  lr 7.99e-04  loss 3.0871
+  it   800/16000  lr 7.98e-04  loss 2.8807
+  it   900/16000  lr 7.98e-04  loss 3.0687
+  it  1000/16000  lr 7.97e-04  loss 2.8388
+[TS-h] step 1000/16000  val_loss 2.9798  ppl 19.7  526s
+  it  1100/16000  lr 7.96e-04  loss 2.8539
+  it  1200/16000  lr 7.94e-04  loss 2.7938
+  it  1300/16000  lr 7.93e-04  loss 2.8183
+  it  1400/16000  lr 7.92e-04  loss 2.7006
+  it  1500/16000  lr 7.90e-04  loss 2.6097
+  it  1600/16000  lr 7.88e-04  loss 2.7306
+  it  1700/16000  lr 7.86e-04  loss 2.5582
+  it  1800/16000  lr 7.84e-04  loss 2.5381
+  it  1900/16000  lr 7.82e-04  loss 2.6041
+  it  2000/16000  lr 7.80e-04  loss 2.6696
+[TS-h] step 2000/16000  val_loss 2.6576  ppl 14.3  1048s
+  it  2100/16000  lr 7.77e-04  loss 2.4742
+  it  2200/16000  lr 7.75e-04  loss 2.4575
+  it  2300/16000  lr 7.72e-04  loss 2.5685
+  it  2400/16000  lr 7.69e-04  loss 2.5970
+  it  2500/16000  lr 7.66e-04  loss 2.3981
+  it  2600/16000  lr 7.63e-04  loss 2.4256
+  it  2700/16000  lr 7.60e-04  loss 2.4400
+  it  2800/16000  lr 7.57e-04  loss 2.3576
+  it  2900/16000  lr 7.53e-04  loss 2.3748
+  it  3000/16000  lr 7.49e-04  loss 2.3549
+[TS-h] step 3000/16000  val_loss 2.5269  ppl 12.5  1574s
+  it  3100/16000  lr 7.46e-04  loss 2.3336
+  it  3200/16000  lr 7.42e-04  loss 2.3463
+  it  3300/16000  lr 7.38e-04  loss 2.4257
+  it  3400/16000  lr 7.34e-04  loss 2.4814
+  it  3500/16000  lr 7.29e-04  loss 2.3629
+  it  3600/16000  lr 7.25e-04  loss 2.3124
+  it  3700/16000  lr 7.21e-04  loss 2.4021
+  it  3800/16000  lr 7.16e-04  loss 2.2416
+  it  3900/16000  lr 7.11e-04  loss 2.2643
+  it  4000/16000  lr 7.07e-04  loss 2.3614
+[TS-h] step 4000/16000  val_loss 2.4380  ppl 11.4  2105s
+  it  4100/16000  lr 7.02e-04  loss 2.3273
+  it  4200/16000  lr 6.97e-04  loss 2.2233
+  it  4300/16000  lr 6.92e-04  loss 2.1872
+  it  4400/16000  lr 6.86e-04  loss 2.3747
+  it  4500/16000  lr 6.81e-04  loss 2.1411
+  it  4600/16000  lr 6.76e-04  loss 2.2251
+  it  4700/16000  lr 6.70e-04  loss 2.0846
+  it  4800/16000  lr 6.65e-04  loss 2.3132
+  it  4900/16000  lr 6.59e-04  loss 2.4129
+  it  5000/16000  lr 6.53e-04  loss 2.1614
+[TS-h] step 5000/16000  val_loss 2.3829  ppl 10.8  2632s
+  it  5100/16000  lr 6.47e-04  loss 2.2111
+  it  5200/16000  lr 6.41e-04  loss 2.3706
+  it  5300/16000  lr 6.35e-04  loss 2.1663
+  it  5400/16000  lr 6.29e-04  loss 2.1651
+  it  5500/16000  lr 6.23e-04  loss 2.0994
+  it  5600/16000  lr 6.17e-04  loss 2.2754
+  it  5700/16000  lr 6.10e-04  loss 2.0736
+  it  5800/16000  lr 6.04e-04  loss 2.1799
+  it  5900/16000  lr 5.98e-04  loss 2.2934
+  it  6000/16000  lr 5.91e-04  loss 2.1709
+[TS-h] step 6000/16000  val_loss 2.3296  ppl 10.3  3162s
+  it  6100/16000  lr 5.84e-04  loss 2.2788
+  it  6200/16000  lr 5.78e-04  loss 2.1004
+  it  6300/16000  lr 5.71e-04  loss 2.2402
+  it  6400/16000  lr 5.64e-04  loss 2.1194
+  it  6500/16000  lr 5.58e-04  loss 2.1540
+  it  6600/16000  lr 5.51e-04  loss 2.1309
+  it  6700/16000  lr 5.44e-04  loss 2.0562
+  it  6800/16000  lr 5.37e-04  loss 2.1749
+  it  6900/16000  lr 5.30e-04  loss 2.1854
+  it  7000/16000  lr 5.23e-04  loss 2.1844
+[TS-h] step 7000/16000  val_loss 2.2790  ppl 9.8  3694s
+  it  7100/16000  lr 5.16e-04  loss 2.2164
+  it  7200/16000  lr 5.09e-04  loss 2.1423
+  it  7300/16000  lr 5.02e-04  loss 2.1839
+  it  7400/16000  lr 4.95e-04  loss 2.2104
+  it  7500/16000  lr 4.88e-04  loss 2.1274
+  it  7600/16000  lr 4.80e-04  loss 2.1742
+  it  7700/16000  lr 4.73e-04  loss 2.2042
+  it  7800/16000  lr 4.66e-04  loss 2.1131
+  it  7900/16000  lr 4.59e-04  loss 2.1528
+  it  8000/16000  lr 4.52e-04  loss 2.2230
+[TS-h] step 8000/16000  val_loss 2.2612  ppl 9.6  4222s
+  it  8100/16000  lr 4.44e-04  loss 2.2384
+  it  8200/16000  lr 4.37e-04  loss 1.9673
+  it  8300/16000  lr 4.30e-04  loss 2.0801
+  it  8400/16000  lr 4.23e-04  loss 2.1911
+  it  8500/16000  lr 4.16e-04  loss 2.0889
+  it  8600/16000  lr 4.08e-04  loss 2.1015
+  it  8700/16000  lr 4.01e-04  loss 2.1478
+  it  8800/16000  lr 3.94e-04  loss 2.3316
+  it  8900/16000  lr 3.87e-04  loss 2.2530
+  it  9000/16000  lr 3.80e-04  loss 1.9539
+[TS-h] step 9000/16000  val_loss 2.2204  ppl 9.2  4750s
+  it  9100/16000  lr 3.73e-04  loss 2.0130
+  it  9200/16000  lr 3.66e-04  loss 2.0562
+  it  9300/16000  lr 3.59e-04  loss 2.0668
+  it  9400/16000  lr 3.52e-04  loss 2.1153
+  it  9500/16000  lr 3.45e-04  loss 2.0731
+  it  9600/16000  lr 3.38e-04  loss 2.0718
+  it  9700/16000  lr 3.31e-04  loss 1.9850
+  it  9800/16000  lr 3.24e-04  loss 2.0380
+  it  9900/16000  lr 3.17e-04  loss 2.0141
+  it 10000/16000  lr 3.10e-04  loss 2.1223
+[TS-h] step 10000/16000  val_loss 2.1942  ppl 9.0  5297s
+  it 10100/16000  lr 3.04e-04  loss 2.0750
+  it 10200/16000  lr 2.97e-04  loss 2.0361
+  it 10300/16000  lr 2.90e-04  loss 2.1648
+  it 10400/16000  lr 2.84e-04  loss 1.9795
+  it 10500/16000  lr 2.77e-04  loss 2.1044
+  it 10600/16000  lr 2.71e-04  loss 1.9935
+  it 10700/16000  lr 2.65e-04  loss 1.9584
+  it 10800/16000  lr 2.58e-04  loss 2.0793
+  it 10900/16000  lr 2.52e-04  loss 1.9592
+  it 11000/16000  lr 2.46e-04  loss 2.0797
+[TS-h] step 11000/16000  val_loss 2.1778  ppl 8.8  5932s
+  it 11100/16000  lr 2.40e-04  loss 1.9285
+  it 11200/16000  lr 2.34e-04  loss 2.0750
+  it 11300/16000  lr 2.28e-04  loss 1.9445
+  it 11400/16000  lr 2.22e-04  loss 1.9974
+  it 11500/16000  lr 2.17e-04  loss 2.0001
+  it 11600/16000  lr 2.11e-04  loss 2.1953
+  it 11700/16000  lr 2.06e-04  loss 2.2287
+  it 11800/16000  lr 2.00e-04  loss 1.9044
+  it 11900/16000  lr 1.95e-04  loss 1.9679
+  it 12000/16000  lr 1.90e-04  loss 2.0094
+[TS-h] step 12000/16000  val_loss 2.1568  ppl 8.6  6485s
+  it 12100/16000  lr 1.84e-04  loss 1.9614
+  it 12200/16000  lr 1.79e-04  loss 2.0233
+  it 12300/16000  lr 1.75e-04  loss 2.1290
+  it 12400/16000  lr 1.70e-04  loss 2.1035
+  it 12500/16000  lr 1.65e-04  loss 2.1094
+  it 12600/16000  lr 1.60e-04  loss 2.1037
+  it 12700/16000  lr 1.56e-04  loss 1.8910
+  it 12800/16000  lr 1.52e-04  loss 2.0994
+  it 12900/16000  lr 1.47e-04  loss 2.0015
+  it 13000/16000  lr 1.43e-04  loss 1.9419
+[TS-h] step 13000/16000  val_loss 2.1428  ppl 8.5  7031s
+  it 13100/16000  lr 1.39e-04  loss 2.0278
+  it 13200/16000  lr 1.35e-04  loss 2.0190
+  it 13300/16000  lr 1.31e-04  loss 1.8078
+  it 13400/16000  lr 1.28e-04  loss 1.9880
+  it 13500/16000  lr 1.24e-04  loss 2.0407
+  it 13600/16000  lr 1.21e-04  loss 2.1002
+  it 13700/16000  lr 1.18e-04  loss 2.1058
+  it 13800/16000  lr 1.14e-04  loss 2.0616
+  it 13900/16000  lr 1.11e-04  loss 2.0407
+  it 14000/16000  lr 1.09e-04  loss 2.0205
+[TS-h] step 14000/16000  val_loss 2.1320  ppl 8.4  7590s
+  it 14100/16000  lr 1.06e-04  loss 1.9461
+  it 14200/16000  lr 1.03e-04  loss 2.0810
+  it 14300/16000  lr 1.01e-04  loss 2.0654
+  it 14400/16000  lr 9.84e-05  loss 1.9710
+  it 14500/16000  lr 9.62e-05  loss 1.9778
+  it 14600/16000  lr 9.41e-05  loss 1.9963
+  it 14700/16000  lr 9.22e-05  loss 1.9129
+  it 14800/16000  lr 9.04e-05  loss 1.9523
+  it 14900/16000  lr 8.87e-05  loss 2.1288
+  it 15000/16000  lr 8.72e-05  loss 1.9765
+[TS-h] step 15000/16000  val_loss 2.1196  ppl 8.3  8163s
+  it 15100/16000  lr 8.58e-05  loss 2.0239
+  it 15200/16000  lr 8.46e-05  loss 2.0833
+  it 15300/16000  lr 8.35e-05  loss 1.8504
+  it 15400/16000  lr 8.26e-05  loss 1.8846
+  it 15500/16000  lr 8.18e-05  loss 2.0186
+  it 15600/16000  lr 8.12e-05  loss 2.0211
+  it 15700/16000  lr 8.07e-05  loss 2.0546
+  it 15800/16000  lr 8.03e-05  loss 2.0487
+  it 15900/16000  lr 8.01e-05  loss 1.9868
+  it 16000/16000  lr 8.00e-05  loss 1.9682
+[TS-h] step 16000/16000  val_loss 2.1096  ppl 8.2  8724s
+[TS-h] modern 架构：跳过 HF 导出（gen/eval 走 ckpt.pt 原生路径）
+[TS-h] saved -> D:\HeyueWorkspace\projects\from-scratch-llm\models\TS-h  total 8724s
+[wait_window] 结束 rc=0，用时 8732s

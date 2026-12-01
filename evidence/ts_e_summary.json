@@ -1,0 +1,76 @@
+{
+  "tag": "TS-e",
+  "purpose": "参数配平的深度对照：同预算下 d96/L8（深窄） vs TS-d 的 d128/L4（浅宽）",
+  "config": {
+    "seed": 11,
+    "epochs": 8,
+    "steps_per_epoch": 1000,
+    "total_steps": 8000,
+    "d_model": 96,
+    "n_layer": 8,
+    "n_head": 4,
+    "block": 256,
+    "batch": 16,
+    "lr": "8e-4",
+    "doc_mask": true,
+    "data": "data_tiny_eos/train.bin",
+    "slide": "warmup+cosine"
+  },
+  "params": {
+    "state_dict": 1312704,
+    "parameters_tied": 1116096,
+    "ratio_vs_TS_d_state_dict": 0.972,
+    "note": "按 state_dict 求和配平；parameters() 因 tied embedding 少算 196,608（V=2048 × d=96）"
+  },
+  "train": {
+    "wall_seconds": 6058,
+    "vs_TS_d_seconds": 3960,
+    "time_ratio": 1.53,
+    "final_slice_val_loss": 2.4919,
+    "final_slice_ppl": 12.1,
+    "note": "切片口径仅供日志对照；doc_mask 模型主口径是故事隔离"
+  },
+  "story_iso": {
+    "loss": 2.3308,
+    "ppl": 10.29,
+    "tokens": 412157,
+    "stories": 2128,
+    "baseline_TS_d": {
+      "loss": 2.2281,
+      "ppl": 9.28
+    }
+  },
+  "paired_vs_TS_d": {
+    "delta_nats_per_token": 0.1026,
+    "ci95": [
+      0.0999,
+      0.1054
+    ],
+    "stories_better": 111,
+    "stories_worse": 2017,
+    "n_stories": 2128,
+    "loss_e": 2.3308,
+    "loss_d": 2.2281,
+    "delta_pct": 4.61,
+    "note": "正数=TS-e 更差；按故事配对重采样 2000 次，token 加权"
+  },
+  "generation": {
+    "rep4": 0.0,
+    "restarts_per_sample": 0.0,
+    "stop_rate": 0.0,
+    "avg_words": 135.4,
+    "samples": 30
+  },
+  "verdict": "同预算下加深失败：loss 差 +4.61%、2017/2128 篇更差、停笔率 0%（TS-d 90%）、训练时长 1.53×。在 8k 步、V=2048 子集、CPU 这一档，深度不换收益，只换时间。",
+  "caveats": [
+    "单 seed",
+    "8k 步档（TS-b/TS-f 的 16k 档未测深度）",
+    "head_dim 24（d96/4head）比 TS-d 的 32 更窄，属形状差异的一部分而非纯深度",
+    "训练数据是 TinyStories 147k 篇子集，非全量"
+  ],
+  "artifacts": {
+    "ckpt": "models/TS-e",
+    "log": "logs/ts_e.log",
+    "per_story": "evidence/per_story/TS-e.json"
+  }
+}

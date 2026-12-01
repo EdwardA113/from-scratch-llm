@@ -1,0 +1,19 @@
+{
+  "dataset": "TinyStories (roneneldan), 149,972 stories, 134.1M chars",
+  "split": "sha256-bucket 98/2 (147,051 train / 2,921 val stories)",
+  "exact_duplicates_in_corpus": 1800,
+  "vocab": 2048,
+  "train_tokens": 36813410,
+  "val_tokens": 729297,
+  "chars_per_token": 3.57,
+  "uniform_loss": 7.6246,
+  "unigram_loss": 5.9635,
+  "unigram_ppl": 388.97,
+  "unigram_bits_per_char": 2.41,
+  "reference_ericmey": {
+    "unigram_loss": 5.8673,
+    "trained_loss": 1.777,
+    "ratio": 0.303
+  },
+  "target": "trained <= 0.70 * unigram (<= 4.1745 loss)"
+}

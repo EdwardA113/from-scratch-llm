@@ -1,0 +1,43 @@
+{
+  "TS-c": {
+    "story_iso_loss": 2.2693,
+    "ppl": 9.67,
+    "tokens": 412157
+  },
+  "_metric": "val.bin 按 <eos> 切篇、逐篇前向、token 加权 CE；上下文不含别的故事",
+  "TS-a": {
+    "story_iso_loss": 2.2111,
+    "ppl": 9.13,
+    "tokens": 412157
+  },
+  "TS-b": {
+    "story_iso_loss": 2.0408,
+    "ppl": 7.7,
+    "tokens": 412157
+  },
+  "TS-d": {
+    "story_iso_loss": 2.2281,
+    "ppl": 9.28,
+    "tokens": 412157
+  },
+  "TS-e": {
+    "story_iso_loss": 2.3308,
+    "ppl": 10.29,
+    "tokens": 412157
+  },
+  "TS-f": {
+    "story_iso_loss": 2.0583,
+    "ppl": 7.83,
+    "tokens": 412157
+  },
+  "TS-g": {
+    "story_iso_loss": 2.0497,
+    "ppl": 7.77,
+    "tokens": 412157
+  },
+  "TS-h": {
+    "story_iso_loss": 1.9772,
+    "ppl": 7.22,
+    "tokens": 412157
+  }
+}

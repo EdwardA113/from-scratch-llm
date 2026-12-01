@@ -1,0 +1,122 @@
+[
+  {
+    "tag": "P1-bpe",
+    "kind": "bpe",
+    "params": 1874688,
+    "val_loss": 4.993,
+    "ppl": 147.37,
+    "bits_per_char": 2.0522,
+    "w_abs_sum": 78147.76,
+    "sample": "The history of the British fleet , with the British Empire , and was a sweight of the fleet . The maintainment of the battle and the Brone . After the Germans had been a fuel to beolts . They had moved to the British forces in the British fleet and the fleet in"
+  },
+  {
+    "tag": "P0-a",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.5782,
+    "ppl": 4.85,
+    "bits_per_char": 2.2768,
+    "w_abs_sum": 27610.51,
+    "sample": "The history of the Australian Danister , Rulin Wides on there during Many 13 . The transcholdrows for the for William Coleman . The refere"
+  },
+  {
+    "tag": "P0-b",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.5616,
+    "ppl": 4.77,
+    "bits_per_char": 2.253,
+    "w_abs_sum": 28030.28,
+    "sample": "The history of the August Carey , 1942 , Ruling in White SMS Wale Stars , the exmuning the promise of the first and the Rachel Iban refere"
+  },
+  {
+    "tag": "P0-c",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.5129,
+    "ppl": 4.54,
+    "bits_per_char": 2.1827,
+    "w_abs_sum": 28679.95,
+    "sample": "The history of the Australian Daniese 's chart piece on the bodis of Many 2010 , which had been sold in a for only renough to opposition ."
+  },
+  {
+    "tag": "P0-d",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.5012,
+    "ppl": 4.49,
+    "bits_per_char": 2.1657,
+    "w_abs_sum": 28781.4,
+    "sample": "The history of the Australian Familie 's chartering . The MacLeod of Manter was mercribed to the simple a fronénal renational . The refere"
+  },
+  {
+    "tag": "P1",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 3.8559,
+    "ppl": 47.27,
+    "bits_per_char": 5.5628,
+    "w_abs_sum": 28266.99,
+    "sample": "The history of theedgeed ttttede thien tffffffttidemeo vittttttupnosertvisttttthmertttgriioo mmissthoortvergr edufffttttvioornorbgiiiiieer"
+  },
+  {
+    "tag": "P1c",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.5434,
+    "ppl": 4.68,
+    "bits_per_char": 2.2266,
+    "w_abs_sum": 28134.68,
+    "sample": "The history of the Australian Daniese and his turned on the books of Many 2010 , which the promise had taken for her not a time before dec"
+  },
+  {
+    "tag": "P1d",
+    "kind": "char",
+    "params": 859136,
+    "val_loss": 1.4995,
+    "ppl": 4.48,
+    "bits_per_char": 2.1633,
+    "w_abs_sum": 28716.23,
+    "sample": "The history of the Australian Familie 's chart picked , which is noser at the exmercing , which she press from its renot and hospital forc"
+  },
+  {
+    "tag": "TS-a",
+    "kind": "bpe",
+    "params": 1350400,
+    "val_loss": 2.2656,
+    "ppl": 9.64,
+    "bits_per_char": 0.8955,
+    "w_abs_sum": 67528.18,
+    "sample": "The history of the day. He was so happy! He thanked the young friends and gave him some help. He had a wonderful job!  Once upon a time there was a little boy named Tim. He was three years old, and he always liked to play outside. One day, he saw a big,"
+  },
+  {
+    "tag": "TS-b",
+    "kind": "bpe",
+    "params": 1350400,
+    "val_loss": 2.0882,
+    "ppl": 8.07,
+    "bits_per_char": 0.8254,
+    "w_abs_sum": 71306.49,
+    "sample": "The history of the day of the day, he showed him his name was a little girl named Lily. One day, Lily went to the park and saw a big tree. She wanted to climb it and see what was inside.   Lily picked up the tree and put it in a rock. She asked her mom"
+  },
+  {
+    "tag": "TS-c",
+    "kind": "bpe",
+    "params": 1350400,
+    "val_loss": 2.3221,
+    "ppl": 10.2,
+    "bits_per_char": 0.9178,
+    "w_abs_sum": 67455.62,
+    "sample": "The history of the sunflower, and then went back to his house. It was a very pretty, so the sparkle and it was a beautiful dance, and the sun was so amazing.  The End.Once upon a time there was a little girl called Mylmer."
+  },
+  {
+    "tag": "TS-d",
+    "kind": "bpe",
+    "params": 1350400,
+    "val_loss": 2.4735,
+    "ppl": 11.86,
+    "bits_per_char": 0.9777,
+    "w_abs_sum": 67566.76,
+    "sample": "The history of the sunflower to do something amazing. He was so excited!   John and his friends were amazed. They were so proud of their day and his friends had so amazing things.Once he got back to his adventure, he was out incredible and he looked very excited at"
+  }
+]

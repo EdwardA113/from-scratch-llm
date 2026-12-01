@@ -1,0 +1,31 @@
+[P1-bpe] seed=11 params=1,350,400 V=4096 train_tokens=829,673 cfg={'vocab_size': 4096, 'n_embd': 128, 'n_layer': 4, 'n_head': 4, 'n_positions': 256}
+  it    1/2000  lr 2.50e-05  loss 8.3271  0s left(ep)
+  it  100/2000  lr 9.98e-04  loss 6.3496  30s left(ep)
+  it  200/2000  lr 9.85e-04  loss 5.8109  21s left(ep)
+[P1-bpe] epoch 1/8  val_loss 5.7742  ppl 321.9  136s
+  it  300/2000  lr 9.62e-04  loss 5.7339  24s left(ep)
+  it  400/2000  lr 9.28e-04  loss 5.4314  35s left(ep)
+  it  500/2000  lr 8.84e-04  loss 5.1429  152s left(ep)
+[P1-bpe] epoch 2/8  val_loss 5.4469  ppl 232.0  153s
+  it  600/2000  lr 8.31e-04  loss 5.1697  42s left(ep)
+  it  700/2000  lr 7.71e-04  loss 4.9987  28s left(ep)
+[P1-bpe] epoch 3/8  val_loss 5.2808  ppl 196.5  175s
+  it  800/2000  lr 7.06e-04  loss 4.9029  28s left(ep)
+  it  900/2000  lr 6.37e-04  loss 4.9667  42s left(ep)
+  it 1000/2000  lr 5.65e-04  loss 4.6975  173s left(ep)
+[P1-bpe] epoch 4/8  val_loss 5.1584  ppl 173.9  173s
+  it 1100/2000  lr 4.93e-04  loss 4.6833  41s left(ep)
+  it 1200/2000  lr 4.23e-04  loss 4.6533  28s left(ep)
+[P1-bpe] epoch 5/8  val_loss 5.0630  ppl 158.1  174s
+  it 1300/2000  lr 3.55e-04  loss 4.6231  28s left(ep)
+  it 1400/2000  lr 2.93e-04  loss 4.7495  41s left(ep)
+  it 1500/2000  lr 2.37e-04  loss 4.5872  173s left(ep)
+[P1-bpe] epoch 6/8  val_loss 5.0231  ppl 151.9  173s
+  it 1600/2000  lr 1.90e-04  loss 4.5049  42s left(ep)
+  it 1700/2000  lr 1.51e-04  loss 4.4552  29s left(ep)
+[P1-bpe] epoch 7/8  val_loss 4.9782  ppl 145.2  180s
+  it 1800/2000  lr 1.23e-04  loss 4.5184  28s left(ep)
+  it 1900/2000  lr 1.06e-04  loss 4.5108  42s left(ep)
+  it 2000/2000  lr 1.00e-04  loss 4.5097  177s left(ep)
+[P1-bpe] epoch 8/8  val_loss 4.9648  ppl 143.3  178s
+[P1-bpe] saved -> D:\HeyueWorkspace\projects\from-scratch-llm\models\P1-bpe  total 1342s

@@ -1,0 +1,28 @@
+{
+  "tag": "TS-h",
+  "purpose": "架构现代化对照：RoPE+GQA+SwiGLU+RMSNorm 在参数量配平（state_dict +0.10%）下值多少 nats",
+  "config": {
+    "arch": "modern", "kv_heads": 2, "mlp_h": 410,
+    "seed": 11, "epochs": 16, "steps_per_epoch": 1000, "total_steps": 16000,
+    "d_model": 128, "n_layer": 4, "n_head": 4, "block": 256, "batch": 16,
+    "lr": "8e-4", "doc_mask": false, "data": "data_tiny_eos/train.bin",
+    "slide": "warmup+cosine"
+  },
+  "params": { "parameters": 1089664, "state_dict": 1351808, "vs_TS-g_state_dict": "+0.10%" },
+  "train": { "wall_seconds": 8724, "vs_TS_g_seconds": 7123, "time_ratio": 1.22,
+             "note": "modern 慢 22%（早期三分钟采样曾估 2×，稳态 1.85 it/s）；仍比 doc_mask 版（1.23×）便宜" },
+  "val": { "val_loss": 2.1096, "ppl": 8.2 },
+  "story_iso": { "loss": 1.9772, "ppl": 7.22, "tokens": 412157, "stories": 2128 },
+  "paired": {
+    "vs_TS-g": { "delta_nats": -0.0724, "delta_pct": -3.53, "ci95": [-0.0754, -0.0693], "better_worse": "1833/295",
+      "read": "现代组件大幅显著胜出，CI 离 0 很远" },
+    "vs_TS-b": { "delta_nats": -0.0636, "delta_pct": -3.12, "ci95": [-0.0668, -0.0604], "better_worse": "1731/397",
+      "read": "顺带打破 TS-b 的全系最低纪录（旧数据无EOS 2.0408）" }
+  },
+  "generation": { "rep4": 0.003, "restarts_per_sample": 0.0, "stop_rate": 0.967, "avg_words": 110.9, "samples": 30 },
+  "verdict": "架构现代化在 1.35M CPU 小模型上净赚 −3.5% story-iso loss，代价仅 +22% 训练时间。RoPE/GQA/SwiGLU/RMSNorm 组合对欠训小模型的收益大于其归纳偏置开销——与 doc_mask（训足后成负资产）形成对照：好的归纳偏置（位置外推、KV 共享、门控非线性）持续正收益，数据层面的人造隔离随能力增长退潮。",
+  "caveats": ["单 seed", "四组件打包，未拆单项贡献（RoPE/GQA/SwiGLU 各自值多少需后续消融）", "story-iso 是语言建模口径，故事'好不好看'仍未量化"],
+  "artifacts": { "ckpt": "models/TS-h", "log": "logs/ts_h.log", "per_story": "evidence/per_story/TS-h.json",
+    "paired_vs_g": "evidence/paired_ts-h_vs_ts-g.json", "paired_vs_b": "evidence/paired_ts-h_vs_ts-b.json" },
+  "next": "候选：①单项消融（modern 四组件逐一换回 vanilla 测边际）②modern + 训量续推（32k）③modern + doc_mask 复测（mask 在更强架构上是否仍负）④第二 seed"
+}

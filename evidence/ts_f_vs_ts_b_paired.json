@@ -1,0 +1,14 @@
+{
+  "delta_nats_per_token": 0.0174,
+  "ci95": [
+    0.0146,
+    0.0203
+  ],
+  "stories_better": 840,
+  "stories_worse": 1288,
+  "n_stories": 2128,
+  "loss_f": 2.0583,
+  "loss_b": 2.0408,
+  "delta_pct": 0.85,
+  "note": "TS-f 减 TS-b；正数=TS-f 更差；按故事配对重采样 2000 次，token 加权"
+}

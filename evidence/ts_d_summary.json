@@ -1,0 +1,92 @@
+{
+  "model": "TS-d",
+  "date": "2026-11-16",
+  "hypothesis": "跨故事注意力污染是可测缺陷；用文档级因果掩码隔离后，模型在同一批故事上应更准，且停笔行为改善",
+  "config": {
+    "seed": 11,
+    "epochs": 8,
+    "steps_per_epoch": 1000,
+    "steps": 8000,
+    "d": 128,
+    "layers": 4,
+    "heads": 4,
+    "block": 256,
+    "batch": 16,
+    "lr": 0.0008,
+    "doc_mask": true,
+    "data": "data_tiny_eos/train.bin",
+    "params": 1350400
+  },
+  "train": {
+    "seconds": 3960,
+    "final_train_slice_val_loss": 2.3988,
+    "final_train_slice_ppl": 11.0
+  },
+  "tok_c": {
+    "seconds": 3569,
+    "slice_val_loss": 2.3221,
+    "slice_ppl": 10.2
+  },
+  "slice_eval_transformers": {
+    "val_loss": 2.4735,
+    "ppl": 11.86,
+    "bpc_cpt3_65": 0.978,
+    "weight_norm": 67566.8,
+    "caveat": "切片口径下 TS-d 更差是预期：它不再利用跨故事上下文，而切片平均跨 1 个以上边界"
+  },
+  "story_isolated": {
+    "metric": "val.bin 按 <eos> 切篇、逐篇前向、token 加权 CE（2128 篇 / 412,157 预测位）",
+    "TS-d": {
+      "loss": 2.2281,
+      "ppl": 9.28
+    },
+    "TS-c": {
+      "loss": 2.2693,
+      "ppl": 9.67
+    },
+    "baselines": {
+      "TS-a": {
+        "loss": 2.2111,
+        "ppl": 9.13
+      },
+      "TS-b": {
+        "loss": 2.0408,
+        "ppl": 7.7
+      }
+    },
+    "paired_delta_nats_TSd_minus_TSc": -0.0411,
+    "paired_bootstrap_95ci": [
+      -0.0437,
+      -0.0386
+    ],
+    "stories_better_worse": [
+      1622,
+      506
+    ],
+    "relative": {
+      "loss": "-1.8%",
+      "ppl": "-3.9%"
+    }
+  },
+  "generation": {
+    "TS-d": {
+      "rep4": 0.004,
+      "restarts_per_sample": 0.0,
+      "stop_rate": 0.9,
+      "avg_words": 129.0
+    },
+    "TS-c": {
+      "rep4": 0.003,
+      "restarts_per_sample": 0.0,
+      "stop_rate": 0.8,
+      "avg_words": 90.8
+    },
+    "samples": 30
+  },
+  "verdict": "doc_mask 有效但增益温和：故事隔离 ppl -3.9%（配对 CI 不含 0，显著），主动停笔 80%->90%，平均篇幅 91->129 词；未达预设 3% loss 门槛（实际 1.8%），但它同时修掉了一个已被结构验证的缺陷，且代价只是约 11% 训练时长",
+  "open": [
+    "4bit/深度对照",
+    "doc_mask 在 16k 步（TS-b 档）是否收益更大",
+    "切片口径是否该彻底停用、改用故事隔离口径"
+  ]
+}

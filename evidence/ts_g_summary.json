@@ -1,0 +1,26 @@
+{
+  "tag": "TS-g",
+  "purpose": "16k 档 2×2 最后一块：data_tiny_eos、无 doc_mask，把 TS-f 对 TS-b 的 +0.85% 归因到 EOS 还是 mask",
+  "config": {
+    "seed": 11, "epochs": 16, "steps_per_epoch": 1000, "total_steps": 16000,
+    "d_model": 128, "n_layer": 4, "n_head": 4, "block": 256, "batch": 16,
+    "lr": "8e-4", "doc_mask": false, "data": "data_tiny_eos/train.bin",
+    "slide": "warmup+cosine"
+  },
+  "train": { "wall_seconds": 7123, "vs_TS_b_seconds": 7121, "note": "无 mask 与 TS-b 同速，mask 开销 ≈ +23%（TS-f 8774s）" },
+  "val": { "val_loss": 2.1982, "ppl": 9.0 },
+  "story_iso": { "loss": 2.0497, "ppl": 7.77, "tokens": 412157, "stories": 2128 },
+  "paired": {
+    "vs_TS-f": { "delta_nats": -0.0086, "delta_pct": -0.42, "ci95": [-0.0111, -0.0061], "better_worse": "1168/960",
+      "read": "无 mask 显著优于 mask（CI 不跨 0）" },
+    "vs_TS-b": { "delta_nats": 0.0088, "delta_pct": 0.43, "ci95": [0.006, 0.0114], "better_worse": "916/1212",
+      "read": "EOS 版略差于旧数据 +0.43%（显著但小）" }
+  },
+  "generation": { "rep4": 0.006, "restarts_per_sample": 0.0, "stop_rate": 0.967, "avg_words": 103.7, "samples": 30 },
+  "verdict": "+0.85% 干净分解：EOS ≈ +0.43%（TS-g vs TS-b）、mask@16k ≈ +0.42%（TS-f vs TS-g），相加吻合。mask 的收益随训练量从 8k 档 −1.8%（赢）反转为 16k 档 +0.42%（亏）——疑似欠训期正则/捷径，训足后成偏置。EOS 用 +0.43% loss 换停笔率 96.7%、restarts 0、rep4 0.006，净赚。",
+  "ranking_story_iso": ["TS-b 2.0408 (旧数据)", "TS-g 2.0497 (EOS)", "TS-f 2.0583 (EOS+mask)", "TS-d 2.2281 (8k EOS+mask)", "TS-c 2.2693 (8k EOS)", "TS-a 2.2111 (8k 旧数据, 口径含 eos 位需注意)"],
+  "caveats": ["单 seed", "故事隔离口径含 <eos> 位，EOS 位近乎免费，跨有无-EOS 对比略有口径差", "TS-b 为旧词表（--legacy-ids 评测）"],
+  "artifacts": { "ckpt": "models/TS-g", "log": "logs/ts_g.log", "per_story": "evidence/per_story/TS-g.json",
+    "paired_vs_f": "evidence/ts_g_vs_ts-f_paired.json", "paired_vs_b": "evidence/ts_g_vs_ts-b_paired.json" },
+  "next": "16k×2×2 完成。后续候选：①现代组件变体（RoPE/GQA/SwiGLU，参考 MiniMind 292 行实现）②第二个 seed 验 mask 交互结论 ③训练量继续翻倍看 mask 是否进一步变差 ④调度形状 A/B"
+}

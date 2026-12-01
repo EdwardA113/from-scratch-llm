@@ -1,0 +1,17 @@
+{
+  "model": "models/P0-d",
+  "activations": 4194304,
+  "base_loss": 1.5493,
+  "delete_weakest": {
+    "fraction": 0.75,
+    "activation_mass": 414480.1,
+    "loss": 3.7545,
+    "delta": 2.2052
+  },
+  "delete_strongest": {
+    "fraction": 0.032,
+    "activation_mass": 131833.3,
+    "loss": 3.6433,
+    "delta": 2.094
+  }
+}

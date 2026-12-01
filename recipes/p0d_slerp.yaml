@@ -1,0 +1,14 @@
+# P0-c / P0-d 双亲 → P1d 子代：同 base、不同数据配比的多样性融合
+# P0-c 续训于语料 A 段（0–3M），P0-d 续训于语料 B 段（3–6M），两者均由 P0-a 初始化
+# 若"多样性融合"理论成立，子代应优于任一双亲（专精互补）
+slices:
+  - sources:
+      - model: ./models/P0-c
+        layer_range: [0, 4]
+      - model: ./models/P0-d
+        layer_range: [0, 4]
+merge_method: slerp
+base_model: ./models/P0-c
+parameters:
+  t: 0.5
+dtype: float32

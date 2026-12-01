@@ -1,0 +1,13 @@
+# P0-a / P0-b 双亲 → P1 子代：SLERP 同族融合
+# 同架构、同参数形状、同训练数据与 tokenizer，仅随机种子不同 → 满足权重级融合前提
+slices:
+  - sources:
+      - model: ./models/P0-a
+        layer_range: [0, 4]
+      - model: ./models/P0-b
+        layer_range: [0, 4]
+merge_method: slerp
+base_model: ./models/P0-a
+parameters:
+  t: 0.5
+dtype: float32

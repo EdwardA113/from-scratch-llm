@@ -1,0 +1,15 @@
+{
+  "pair": "TS-g vs TS-f",
+  "delta_nats_per_token": -0.0086,
+  "ci95": [
+    -0.0111,
+    -0.0061
+  ],
+  "stories_better": 1168,
+  "stories_worse": 960,
+  "n_stories": 2128,
+  "loss_ts-g": 2.0497,
+  "loss_ts-f": 2.0583,
+  "delta_pct": -0.42,
+  "note": "正数=TS-g 更差；按故事配对重采样 2000 次，token 加权"
+}

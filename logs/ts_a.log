@@ -1,0 +1,91 @@
+[TS-a] seed=11 params=1,088,256 V=2048 train_tokens=36,813,410 cfg={'vocab_size': 2048, 'n_embd': 128, 'n_layer': 4, 'n_head': 4, 'n_positions': 256}
+  it     1/8000  lr 5.00e-06  loss 7.6277
+  it   100/8000  lr 5.00e-04  loss 5.4133
+  it   200/8000  lr 8.00e-04  loss 4.3331
+  it   300/8000  lr 7.99e-04  loss 4.1348
+  it   400/8000  lr 7.98e-04  loss 3.8704
+  it   500/8000  lr 7.97e-04  loss 3.7192
+  it   600/8000  lr 7.94e-04  loss 3.6856
+  it   700/8000  lr 7.92e-04  loss 3.4827
+  it   800/8000  lr 7.88e-04  loss 3.3033
+  it   900/8000  lr 7.84e-04  loss 3.1973
+  it  1000/8000  lr 7.80e-04  loss 3.1654
+[TS-a] step 1000/8000  val_loss 3.3313  ppl 28.0  437s
+  it  1100/8000  lr 7.75e-04  loss 3.1952
+  it  1200/8000  lr 7.69e-04  loss 3.0750
+  it  1300/8000  lr 7.63e-04  loss 2.9797
+  it  1400/8000  lr 7.57e-04  loss 3.0491
+  it  1500/8000  lr 7.49e-04  loss 3.0832
+  it  1600/8000  lr 7.42e-04  loss 3.1042
+  it  1700/8000  lr 7.34e-04  loss 2.8573
+  it  1800/8000  lr 7.25e-04  loss 2.7508
+  it  1900/8000  lr 7.16e-04  loss 2.8359
+  it  2000/8000  lr 7.07e-04  loss 2.8733
+[TS-a] step 2000/8000  val_loss 2.9550  ppl 19.2  877s
+  it  2100/8000  lr 6.97e-04  loss 2.6885
+  it  2200/8000  lr 6.86e-04  loss 2.7413
+  it  2300/8000  lr 6.76e-04  loss 2.7357
+  it  2400/8000  lr 6.65e-04  loss 2.6704
+  it  2500/8000  lr 6.53e-04  loss 2.7082
+  it  2600/8000  lr 6.41e-04  loss 2.6251
+  it  2700/8000  lr 6.29e-04  loss 2.7648
+  it  2800/8000  lr 6.17e-04  loss 2.6634
+  it  2900/8000  lr 6.04e-04  loss 2.8124
+  it  3000/8000  lr 5.91e-04  loss 2.6623
+[TS-a] step 3000/8000  val_loss 2.7324  ppl 15.4  1317s
+  it  3100/8000  lr 5.78e-04  loss 2.5769
+  it  3200/8000  lr 5.64e-04  loss 2.5320
+  it  3300/8000  lr 5.51e-04  loss 2.4968
+  it  3400/8000  lr 5.37e-04  loss 2.5065
+  it  3500/8000  lr 5.23e-04  loss 2.6117
+  it  3600/8000  lr 5.09e-04  loss 2.5221
+  it  3700/8000  lr 4.95e-04  loss 2.4725
+  it  3800/8000  lr 4.80e-04  loss 2.5039
+  it  3900/8000  lr 4.66e-04  loss 2.5529
+  it  4000/8000  lr 4.52e-04  loss 2.5231
+[TS-a] step 4000/8000  val_loss 2.5709  ppl 13.1  1757s
+  it  4100/8000  lr 4.37e-04  loss 2.3874
+  it  4200/8000  lr 4.23e-04  loss 2.4316
+  it  4300/8000  lr 4.08e-04  loss 2.4696
+  it  4400/8000  lr 3.94e-04  loss 2.2477
+  it  4500/8000  lr 3.80e-04  loss 2.5023
+  it  4600/8000  lr 3.66e-04  loss 2.6066
+  it  4700/8000  lr 3.52e-04  loss 2.4313
+  it  4800/8000  lr 3.38e-04  loss 2.3491
+  it  4900/8000  lr 3.24e-04  loss 2.3271
+  it  5000/8000  lr 3.10e-04  loss 2.3562
+[TS-a] step 5000/8000  val_loss 2.4929  ppl 12.1  2197s
+  it  5100/8000  lr 2.97e-04  loss 2.4641
+  it  5200/8000  lr 2.84e-04  loss 2.4591
+  it  5300/8000  lr 2.71e-04  loss 2.4074
+  it  5400/8000  lr 2.58e-04  loss 2.3151
+  it  5500/8000  lr 2.46e-04  loss 2.4364
+  it  5600/8000  lr 2.34e-04  loss 2.1735
+  it  5700/8000  lr 2.22e-04  loss 2.4018
+  it  5800/8000  lr 2.11e-04  loss 2.2862
+  it  5900/8000  lr 2.00e-04  loss 2.2990
+  it  6000/8000  lr 1.90e-04  loss 2.3228
+[TS-a] step 6000/8000  val_loss 2.4323  ppl 11.4  2638s
+  it  6100/8000  lr 1.79e-04  loss 2.2621
+  it  6200/8000  lr 1.70e-04  loss 2.4402
+  it  6300/8000  lr 1.60e-04  loss 2.2729
+  it  6400/8000  lr 1.52e-04  loss 2.3198
+  it  6500/8000  lr 1.43e-04  loss 2.1705
+  it  6600/8000  lr 1.35e-04  loss 2.1225
+  it  6700/8000  lr 1.28e-04  loss 2.2185
+  it  6800/8000  lr 1.21e-04  loss 2.2313
+  it  6900/8000  lr 1.14e-04  loss 2.2105
+  it  7000/8000  lr 1.09e-04  loss 2.2797
+[TS-a] step 7000/8000  val_loss 2.3937  ppl 11.0  3081s
+  it  7100/8000  lr 1.03e-04  loss 2.3466
+  it  7200/8000  lr 9.84e-05  loss 2.2803
+  it  7300/8000  lr 9.41e-05  loss 2.2096
+  it  7400/8000  lr 9.04e-05  loss 2.2739
+  it  7500/8000  lr 8.72e-05  loss 2.2192
+  it  7600/8000  lr 8.46e-05  loss 2.2908
+  it  7700/8000  lr 8.26e-05  loss 2.0584
+  it  7800/8000  lr 8.12e-05  loss 2.3396
+  it  7900/8000  lr 8.03e-05  loss 2.3693
+  it  8000/8000  lr 8.00e-05  loss 2.2811
+[TS-a] step 8000/8000  val_loss 2.3740  ppl 10.7  3525s
+[TS-a] saved -> D:\HeyueWorkspace\projects\from-scratch-llm\models\TS-a  total 3525s

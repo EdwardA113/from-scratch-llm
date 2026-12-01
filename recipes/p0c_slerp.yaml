@@ -1,0 +1,13 @@
+# P0-a / P0-c 双亲 → P1c 子代：同 base 同族融合（对照组）
+# P0-c 由 P0-a 权重初始化续训而得，两者同处一个 loss basin → 线性插值前提成立
+slices:
+  - sources:
+      - model: ./models/P0-a
+        layer_range: [0, 4]
+      - model: ./models/P0-c
+        layer_range: [0, 4]
+merge_method: slerp
+base_model: ./models/P0-a
+parameters:
+  t: 0.5
+dtype: float32

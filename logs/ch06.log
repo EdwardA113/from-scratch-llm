@@ -1,0 +1,10 @@
+Using the latest cached version of the dataset since ucirvine/sms_spam couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at D:\HeyueWorkspace\models_cache\datasets\ucirvine___sms_spam\plain_text\0.0.0\cae486f927c250fe1d4a5b55f11357964ed1646c (last modified on Tue Nov 10 14:15:47 2026).
+SMS spam: 5574 条  (0=ham/正常, 1=spam/垃圾)
+train=4459  val=1115
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2202.48it/s]
+总参数 124,441,346，可训练 7,090,946（5.7%）
+epoch 1/3  loss 0.0562  val_acc 98.12%  26.9 min
+epoch 2/3  loss 0.0029  val_acc 98.74%  64.2 min
+epoch 3/3  loss 0.0017  val_acc 98.83%  102.5 min
+完成：val_acc 98.83%，产物 models/GPT2-spam-cls/adapter.pt

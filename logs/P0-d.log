@@ -1,0 +1,60 @@
+[P0-d] 权重继承自 P0-a（同 base 派生）
+[P0-d] seed=4 params=842,624 V=129 train_tokens=3,000,000 cfg={'vocab_size': 129, 'n_embd': 128, 'n_layer': 4, 'n_head': 4, 'n_positions': 256}
+  it    1/4800  lr 4.17e-06  loss 1.5146  0s left(ep)
+  it  100/4800  lr 4.00e-04  loss 1.5097  28s left(ep)
+  it  200/4800  lr 4.00e-04  loss 1.5210  47s left(ep)
+  it  300/4800  lr 3.98e-04  loss 1.5023  54s left(ep)
+  it  400/4800  lr 3.96e-04  loss 1.5688  49s left(ep)
+  it  500/4800  lr 3.94e-04  loss 1.4975  31s left(ep)
+  it  600/4800  lr 3.90e-04  loss 1.4844  223s left(ep)
+[P0-d] epoch 1/8  val_loss 1.6287  ppl 5.1  223s
+  it  700/4800  lr 3.86e-04  loss 1.5039  31s left(ep)
+  it  800/4800  lr 3.81e-04  loss 1.4548  50s left(ep)
+  it  900/4800  lr 3.75e-04  loss 1.4829  56s left(ep)
+  it 1000/4800  lr 3.68e-04  loss 1.5569  50s left(ep)
+  it 1100/4800  lr 3.61e-04  loss 1.5389  31s left(ep)
+  it 1200/4800  lr 3.53e-04  loss 1.4516  223s left(ep)
+[P0-d] epoch 2/8  val_loss 1.5966  ppl 4.9  224s
+  it 1300/4800  lr 3.45e-04  loss 1.4609  31s left(ep)
+  it 1400/4800  lr 3.36e-04  loss 1.4699  49s left(ep)
+  it 1500/4800  lr 3.27e-04  loss 1.5226  56s left(ep)
+  it 1600/4800  lr 3.17e-04  loss 1.4473  49s left(ep)
+  it 1700/4800  lr 3.06e-04  loss 1.4549  31s left(ep)
+  it 1800/4800  lr 2.96e-04  loss 1.3924  222s left(ep)
+[P0-d] epoch 3/8  val_loss 1.5681  ppl 4.8  223s
+  it 1900/4800  lr 2.85e-04  loss 1.4433  30s left(ep)
+  it 2000/4800  lr 2.73e-04  loss 1.3942  51s left(ep)
+  it 2100/4800  lr 2.62e-04  loss 1.3701  58s left(ep)
+  it 2200/4800  lr 2.50e-04  loss 1.4068  53s left(ep)
+  it 2300/4800  lr 2.38e-04  loss 1.4459  33s left(ep)
+  it 2400/4800  lr 2.26e-04  loss 1.4179  242s left(ep)
+[P0-d] epoch 4/8  val_loss 1.5505  ppl 4.7  243s
+  it 2500/4800  lr 2.14e-04  loss 1.4107  34s left(ep)
+  it 2600/4800  lr 2.02e-04  loss 1.3344  54s left(ep)
+  it 2700/4800  lr 1.90e-04  loss 1.4632  61s left(ep)
+  it 2800/4800  lr 1.78e-04  loss 1.4330  54s left(ep)
+  it 2900/4800  lr 1.67e-04  loss 1.3719  33s left(ep)
+  it 3000/4800  lr 1.55e-04  loss 1.3759  236s left(ep)
+[P0-d] epoch 5/8  val_loss 1.5323  ppl 4.6  237s
+  it 3100/4800  lr 1.44e-04  loss 1.3698  31s left(ep)
+  it 3200/4800  lr 1.33e-04  loss 1.3468  49s left(ep)
+  it 3300/4800  lr 1.23e-04  loss 1.3758  55s left(ep)
+  it 3400/4800  lr 1.13e-04  loss 1.3655  49s left(ep)
+  it 3500/4800  lr 1.04e-04  loss 1.3572  31s left(ep)
+  it 3600/4800  lr 9.49e-05  loss 1.3647  224s left(ep)
+[P0-d] epoch 6/8  val_loss 1.5219  ppl 4.6  225s
+  it 3700/4800  lr 8.65e-05  loss 1.4013  32s left(ep)
+  it 3800/4800  lr 7.87e-05  loss 1.3674  50s left(ep)
+  it 3900/4800  lr 7.16e-05  loss 1.3278  57s left(ep)
+  it 4000/4800  lr 6.51e-05  loss 1.3435  51s left(ep)
+  it 4100/4800  lr 5.94e-05  loss 1.3520  32s left(ep)
+  it 4200/4800  lr 5.43e-05  loss 1.3860  228s left(ep)
+[P0-d] epoch 7/8  val_loss 1.5136  ppl 4.5  228s
+  it 4300/4800  lr 5.00e-05  loss 1.3521  32s left(ep)
+  it 4400/4800  lr 4.64e-05  loss 1.3680  51s left(ep)
+  it 4500/4800  lr 4.36e-05  loss 1.3427  57s left(ep)
+  it 4600/4800  lr 4.16e-05  loss 1.3561  52s left(ep)
+  it 4700/4800  lr 4.04e-05  loss 1.3267  32s left(ep)
+  it 4800/4800  lr 4.00e-05  loss 1.3389  229s left(ep)
+[P0-d] epoch 8/8  val_loss 1.5002  ppl 4.5  229s
+[P0-d] saved -> D:\HeyueWorkspace\projects\from-scratch-llm\models\P0-d  total 1831s

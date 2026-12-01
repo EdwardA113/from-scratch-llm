@@ -1,0 +1,75 @@
+{
+  "_config": {
+    "model": "MNN-Pocket-0.3B-Instruct-Q4_1.gguf",
+    "runtime": "llama.cpp b12430",
+    "threads": 4,
+    "ctx": 4096,
+    "temperature": 0.3,
+    "host": "i5-10210U 4C8T, 16.5GB, no GPU"
+  },
+  "tasks": [
+    {
+      "id": "json_strict",
+      "why": "自动化流水线最关键的能力：严格 JSON 输出",
+      "prompt_tokens": 64,
+      "completion_tokens": 24,
+      "wall_s": 0.71,
+      "tok_per_s": 33.61,
+      "output": "{\"学科\": \"三年级\", \"年级\": \"三年级\", \"活动\": \"观察蚂蚁的足部结构\"}"
+    },
+    {
+      "id": "summarize_zh",
+      "why": "长文本压缩：备课/纪要场景最常用",
+      "prompt_tokens": 133,
+      "completion_tokens": 52,
+      "wall_s": 1.45,
+      "tok_per_s": 35.87,
+      "output": "小模型端侧部署中，量化瓶颈在内存带宽，而非参数量。  \n4bit量化可减少权重体积，提升解码速度，但损失精度。  \n需通过量化感知训练补偿，实测表现优于传统量化。"
+    },
+    {
+      "id": "translate_zh2en",
+      "why": "读英文论文/写英文摘要的辅助",
+      "prompt_tokens": 56,
+      "completion_tokens": 29,
+      "wall_s": 0.68,
+      "tok_per_s": 42.52,
+      "output": "Cross document pollution refers to training data containing content from other documents, causing the model to learn to续写不在其训练 context 的地方。"
+    },
+    {
+      "id": "extract_numbers",
+      "why": "实验日志/表格摘要的数值核对",
+      "prompt_tokens": 82,
+      "completion_tokens": 21,
+      "wall_s": 0.76,
+      "tok_per_s": 27.62,
+      "output": "16000 2.0882 71306.5"
+    },
+    {
+      "id": "classify",
+      "why": "打标签/分流类工作（邮件、消息、错题归类）",
+      "prompt_tokens": 56,
+      "completion_tokens": 3,
+      "wall_s": 0.36,
+      "tok_per_s": 8.36,
+      "output": "表达不清"
+    },
+    {
+      "id": "know_limits",
+      "why": "探测它自我认知与知识边界（0.3B 的诚实度）",
+      "prompt_tokens": 30,
+      "completion_tokens": 38,
+      "wall_s": 0.62,
+      "tok_per_s": 60.95,
+      "output": "TinyStories 是一个用于研究和分析文本生成的开源数据集，主要用于探索和研究自然语言生成的模式，支持多种语言和场景的文本创作与分析。"
+    },
+    {
+      "id": "multi_turn",
+      "why": "桌宠/多轮对话可行性",
+      "prompt_tokens": 41,
+      "completion_tokens": 11,
+      "wall_s": 0.35,
+      "tok_per_s": 31.27,
+      "output": "跑得真累，记得休息一下哦。"
+    }
+  ]
+}

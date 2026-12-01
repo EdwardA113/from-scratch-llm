@@ -1,0 +1,68 @@
+{
+  "tag": "TS-f",
+  "purpose": "doc_mask 收益是否随训练量放大：对齐 TS-b 的 16k 步档，但用 EOS 数据 + doc_mask",
+  "config": {
+    "seed": 11,
+    "epochs": 16,
+    "steps_per_epoch": 1000,
+    "total_steps": 16000,
+    "d_model": 128,
+    "n_layer": 4,
+    "n_head": 4,
+    "block": 256,
+    "batch": 16,
+    "lr": "8e-4",
+    "doc_mask": true,
+    "data": "data_tiny_eos/train.bin",
+    "slide": "warmup+cosine"
+  },
+  "params": {
+    "state_dict": 1350400,
+    "same_as": "TS-b/TS-d（d128/L4）"
+  },
+  "train": {
+    "wall_seconds": 8774,
+    "vs_TS_b_seconds": 7121,
+    "time_ratio": 1.23
+  },
+  "story_iso": {
+    "loss": 2.0583,
+    "ppl": 7.83,
+    "tokens": 412157,
+    "stories": 2128
+  },
+  "paired_vs_TS_b": {
+    "delta_nats_per_token": 0.0174,
+    "ci95": [
+      0.0146,
+      0.0203
+    ],
+    "stories_better": 840,
+    "stories_worse": 1288,
+    "n_stories": 2128,
+    "loss_f": 2.0583,
+    "loss_b": 2.0408,
+    "delta_pct": 0.85,
+    "note": "TS-f 减 TS-b；正数=TS-f 更差；按故事配对重采样 2000 次，token 加权"
+  },
+  "generation": {
+    "rep4": 0.004,
+    "restarts_per_sample": 0.0,
+    "stop_rate": 0.9,
+    "avg_words": 107.2,
+    "samples": 30,
+    "note": "--data_dir data_tiny_eos；首次用默认 data_tiny 测得停笔 0% 是词表口径假象"
+  },
+  "verdict": "16k 档 doc_mask 没有放大收益：对 TS-b 显著差 +0.85%（CI [0.0146,0.0203] 不跨 0，1288/2128 篇更差）。但生成行为健康（停笔 90%、restarts 0、无复读），比 TS-b（无 EOS 无法停笔）更像'会写完'的模型。与 TS-d（8k 同配方 2.2281）比，2× 步数带来 −7.6% loss。",
+  "caveats": [
+    "严格单变量缺口：TS-f = EOS+mask 两因素打包，16k 档缺'仅 EOS 无 mask'（TS-g）对照，无法把 +0.85% 归因到 mask 还是 EOS；8k 档 mask 单变量是赢的（−1.8%）。",
+    "单 seed",
+    "故事隔离口径含 <eos> 位，EOS 位近乎免费，跨有无-EOS 模型的 loss 对比略有口径差"
+  ],
+  "next": "TS-g（16k、data_tiny_eos、无 doc_mask）：补齐 16k 档 2×2，隔离 EOS vs mask 的贡献",
+  "artifacts": {
+    "ckpt": "models/TS-f",
+    "log": "logs/ts_f.log",
+    "per_story": "evidence/per_story/TS-f.json"
+  }
+}

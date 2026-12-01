@@ -1,0 +1,9 @@
+取到 149,972 篇故事，总 134.1M 字符
+train 147,051 篇 / val 2,921 篇（hash 分桶 98/2，语料内完全重复 1,800 篇）
+
+
+
+BPE 词表 V=2048
+  train.bin: 36,813,410 tokens
+  val.bin: 729,297 tokens
+已写出 D:\HeyueWorkspace\projects\from-scratch-llm\data_tiny（FROZEN.json 记录 4 个文件的指纹）

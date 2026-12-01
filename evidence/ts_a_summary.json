@@ -1,0 +1,38 @@
+{
+  "model": "TS-a",
+  "dataset": "TinyStories V=2048, train 36.8M tokens / val 729k",
+  "split": "sha256-bucket 98/2",
+  "arch": "d=128 L=4 heads=4 block=256 batch=16, 1,350,400 params (HF export)",
+  "train": {
+    "steps": 8000,
+    "tokens_seen": 32768000,
+    "tokens_per_param": 30.110562220653964,
+    "wall_minutes": 58.8,
+    "lr_peak": 0.0008,
+    "warmup": 160
+  },
+  "train_loop_last_val_loss": 2.374,
+  "eval_on_fixed_slice": {
+    "val_loss": 2.2656,
+    "ppl": 9.64,
+    "bits_per_char": 0.916
+  },
+  "unigram_baseline": {
+    "loss": 5.9635,
+    "bits_per_char": 2.41
+  },
+  "verdict": {
+    "ratio_to_unigram": 0.38,
+    "threshold_0.70": "pass",
+    "bpc_vs_unigram": "2.41 -> 0.916 (-62%)",
+    "bpc_vs_wikitext_bpe_best": "2.052 -> 0.916 (-55.4%)"
+  },
+  "generation": {
+    "sample_prompt": "Once upon a time, there was a little girl named Lily.",
+    "quality": "语法正确、有对话与因果链、有 happily-ever-after 结尾；240 token 后开始重复新故事；偶有语义漂移（如 'the wealthy truck'）"
+  },
+  "reference_ericmey": {
+    "loss": 1.777,
+    "note": "其训练 token presentations 更多，规模不可直接对齐"
+  }
+}
