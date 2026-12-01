@@ -1,0 +1,17 @@
+# 数据集（TinyStories/WikiText-2 衍生，用 scripts/prepare_*.py 复现）
+data/
+data_book/
+data_bpe/
+data_tiny/
+data_tiny_eos/
+data_tiny_probe/
+
+# 模型权重（关键权重挂 GitHub Release）
+models/
+
+# 进行中的训练日志（训完后补提交）
+logs/ts_i.log
+logs/ts_h_s23.log
+
+__pycache__/
+*.pyc
