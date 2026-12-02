@@ -7,6 +7,10 @@
 > (RoPE+GQA+SwiGLU+RMSNorm) beats the classic GPT-2 stack by **−3.53% story-isolated loss** (paired
 > bootstrap, 95% CI excludes 0). All claims carry confidence intervals; engineering discipline includes
 > SHA256-bucketed splits, bit-exact resume tests, and adversarial mask verification. See `EXPERIMENTS.md`.
+>
+> **Keywords**: small language models · TinyStories · CPU training / CPU-only LLM · ablation study ·
+> document-boundary attention masking (doc_mask) · cross-contamination · RoPE / GQA / SwiGLU / RMSNorm ·
+> paired bootstrap · 8k/16k/32k-step training-amount scaling · story-isolated evaluation
 
 > 依据 Sebastian Raschka《Build a Large Language Model (From Scratch)》(rasbt/LLMs-from-scratch)。
 > 目的：验证在本机（无独显 CPU 笔记本）能否真正从零训练出可用的小语言模型，并用既有的融合经验检验"能否把两个个体合起来"。
@@ -19,6 +23,10 @@
   差异：我们 CPU-only / 1.35M / state_dict 参数配平（+0.10%）/ 故事隔离口径 / 配对 bootstrap 显著性；
   他们逐组件拆开、规模更大。两者互补。
 - **`zskyai/tiny-llm-ablation-lab`**——消融菜单相同，但截至调研日只有框架、未跑正式结果。
+- **Ai2 Olmicro**（2026-12 发布，275M/450M/810M/1.4B/2.7B 五个全开源基座，含中间 checkpoint、
+  训练数据与代码，主打"小算力可复现研究"，并验证了小规模实验结果可外推预测更大模型）——同方向
+  标杆、尺度互补：本仓库是再小三个数量级（1.35M / CPU / 8k–32k 步）的"极限小算力"样本，结论
+  是否随尺度保持，恰可用 Olmicro 这类 scaling ladder 检验。
 - **doc_mask × 训练量反转**（8k 档赢 → 16k 档亏，2×2 归因闭环）：大模型侧文献（Ding et al. 2024、
   Llama-3 技术报告、arXiv 2512.14427 等）口径均为"mask 有益或中性"，未检索到在小模型上报告该
   交互效应的工作——这是本仓库目前独有的一条。
