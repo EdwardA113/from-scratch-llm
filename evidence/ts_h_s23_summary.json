@@ -1,0 +1,74 @@
+{
+ "tag": "TS-h-s23",
+ "purpose": "modern 配方 seed 稳定性复核：与 TS-h 严格同配方，唯一变量 seed 11→23（验 TS-h 结论非种子运气）",
+ "config": {
+  "arch": "modern",
+  "kv_heads": 2,
+  "mlp_h": 410,
+  "seed": 23,
+  "epochs": 16,
+  "steps_per_epoch": 1000,
+  "total_steps": 16000,
+  "d_model": 128,
+  "n_layer": 4,
+  "n_head": 4,
+  "block": 256,
+  "batch": 16,
+  "lr": "8e-4",
+  "doc_mask": false,
+  "data": "data_tiny_eos/train.bin",
+  "slide": "warmup+cosine"
+ },
+ "params": {
+  "parameters": 1089664,
+  "state_dict": 1351808,
+  "vs_TS-h": "same arch/params; seed 23 vs 11"
+ },
+ "train": {
+  "wall_seconds": 10127,
+  "vs_TS_h_seconds": 8724,
+  "time_ratio": 1.16,
+  "note": "同配方第二 seed，时长 +16%（机器负载波动范围内）"
+ },
+ "val": {
+  "val_loss": 2.1042,
+  "ppl": 8.2
+ },
+ "story_iso": {
+  "loss": 1.9691,
+  "ppl": 7.16,
+  "tokens": 412157,
+  "stories": 2128
+ },
+ "paired": {
+  "vs_TS-h": {
+   "delta_nats": -0.0082,
+   "delta_pct": -0.41,
+   "ci95": [
+    -0.0109,
+    -0.0054
+   ],
+   "better_worse": "1200/928",
+   "read": "同水平略优，CI 不跨 0：TS-h 结论 seed 稳定"
+  },
+  "vs_TS-g": {
+   "delta_nats": -0.0806,
+   "delta_pct": -3.93,
+   "ci95": [
+    -0.0838,
+    -0.0774
+   ],
+   "better_worse": "1861/267",
+   "read": "modern 对 legacy 的优势在第二 seed 完整复现"
+  }
+ },
+ "gen": {
+  "stop_rate": 0.9,
+  "rep4": 0.002,
+  "restarts": 0.0,
+  "avg_words": 104.3,
+  "samples": 30,
+  "data_dir": "data_tiny_eos"
+ },
+ "date": "2026-12-09"
+}
